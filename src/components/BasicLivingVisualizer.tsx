@@ -1,4 +1,5 @@
-import { Info, Layers, Scale } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, ChevronUp, Info, Scale } from 'lucide-react';
 import { formatWan, type TaxResult116 } from '../lib/taxEngine';
 
 interface BasicLivingVisualizerProps {
@@ -6,6 +7,8 @@ interface BasicLivingVisualizerProps {
 }
 
 export function BasicLivingVisualizer({ result }: BasicLivingVisualizerProps) {
+  const [expanded, setExpanded] = useState(false);
+
   const maxScale = Math.max(
     result.basicLivingFloor,
     result.basicLivingComparisonSum,
@@ -21,109 +24,126 @@ export function BasicLivingVisualizer({ result }: BasicLivingVisualizerProps) {
   const hasDiff = result.basicLivingDiff > 0;
 
   return (
-    <section className="print-break-inside-avoid py-8 sm:py-10">
+    <section className="print-break-inside-avoid py-4 sm:py-6">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#E2DDD2] bg-white p-6 shadow-xs sm:p-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F3D2E]/10 text-[#0F3D2E]">
+        <div className="overflow-hidden rounded-2xl border border-[#E2DDD2] bg-white shadow-xs">
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            className="flex w-full cursor-pointer flex-col gap-3 p-5 text-left transition-colors hover:bg-[#FBF9F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+          >
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F3D2E]/10 text-[#0F3D2E]">
                 <Scale className="h-5 w-5" aria-hidden="true" />
               </div>
-              <div>
-                <h2 className="text-lg font-extrabold text-[#2B2B2B] sm:text-xl">
-                  白話圖解：什麼是「基本生活費保底地板」？
-                </h2>
-                <p className="text-xs text-[#666662] sm:text-sm">
-                  依《納稅者權利保護法》第 4 條規定，116 年每人基本生活費為 22 萬元
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-base font-extrabold text-[#2B2B2B] sm:text-lg">
+                    基本生活費保護（多口家庭專屬減稅）
+                  </h2>
+                  {hasDiff ? (
+                    <span className="font-mono-num rounded-full border border-[#C9A45C]/60 bg-[#C9A45C]/20 px-2.5 py-0.5 text-xs font-bold text-[#7A5918]">
+                      政府自動再幫您多扣 +{formatWan(result.basicLivingDiff)}
+                    </span>
+                  ) : (
+                    <span className="rounded-full bg-[#1E5631]/10 px-2.5 py-0.5 text-xs font-bold text-[#1E5631]">
+                      免稅額度已夠高（差額為 0）
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs leading-relaxed text-[#666662] sm:text-sm">
+                  {hasDiff
+                    ? '因為您扶養的家人較多，原本的免稅與扣除額低於政府保底線，系統已自動幫您補上這筆差額多扣稅。'
+                    : '單身與頂客族原本的免稅額就超過政府保底線，這項機制主要是保護「扶養小孩或長輩較多」的大家庭。'}
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#E2DDD2] bg-[#F7F5F0] px-3 py-1 text-xs font-semibold text-[#0F3D2E] sm:self-auto">
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              全戶 {result.totalPeople} 人 × 22 萬 ＝ 保底 {formatWan(result.basicLivingFloor)}
-            </span>
-          </div>
 
-          {/* 兩條對比進度條 */}
-          <div className="mt-6 space-y-5">
-            <div>
-              <div className="mb-1.5 flex items-center justify-between text-sm">
-                <span className="font-bold text-[#0F3D2E]">
-                  1. 政府規定「保底不課稅地板」（{result.totalPeople} 人 × 22 萬）
-                </span>
-                <span className="font-mono-num font-bold text-[#0F3D2E]">
-                  {formatWan(result.basicLivingFloor)}
-                </span>
+            <div className="flex shrink-0 items-center gap-1.5 self-end text-xs font-semibold text-[#0F3D2E] sm:self-center">
+              <span>{expanded ? '收合白話圖解' : '點我看計算原理'}</span>
+              {expanded ? (
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              )}
+            </div>
+          </button>
+
+          {expanded && (
+            <div className="space-y-6 border-t border-[#E2DDD2] bg-[#FBF9F4]/60 p-5 sm:p-6">
+              {/* 兩條對比進度條 */}
+              <div className="space-y-4">
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between text-sm">
+                    <span className="font-bold text-[#0F3D2E]">
+                      1. 政府規定「保底不課稅地板」（全戶 {result.totalPeople} 人 × 22 萬）
+                    </span>
+                    <span className="font-mono-num font-bold text-[#0F3D2E]">
+                      {formatWan(result.basicLivingFloor)}
+                    </span>
+                  </div>
+                  <div className="h-5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                    <div
+                      className="h-full rounded-full bg-[#0F3D2E] transition-all duration-300"
+                      style={{ width: `${floorPct}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between text-sm">
+                    <span className="font-bold text-[#2B2B2B]">
+                      2. 您原本可扣項目合計（免稅額＋標扣/列舉＋其他特扣）
+                    </span>
+                    <span className="font-mono-num font-bold text-[#2B2B2B]">
+                      {formatWan(result.basicLivingComparisonSum)}
+                    </span>
+                  </div>
+                  <div className="flex h-5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                    <div
+                      className="h-full bg-[#1E5631]/80 transition-all duration-300"
+                      style={{ width: `${compPct}%` }}
+                    />
+                    {hasDiff && (
+                      <div
+                        className="h-full bg-[#C9A45C] transition-all duration-300"
+                        style={{ width: `${Math.max(0, floorPct - compPct)}%` }}
+                        title={`基本生活費差額補齊 ${formatWan(result.basicLivingDiff)}`}
+                      />
+                    )}
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#666662]">
+                    <span>註：「薪資所得特別扣除額」（每人最高 22.7 萬）另外獨立計算，不列入比較。</span>
+                    {hasDiff ? (
+                      <span className="font-mono-num font-bold text-[#8A6721]">
+                        金色區段為政府自動補齊的差額：+{formatWan(result.basicLivingDiff)}
+                      </span>
+                    ) : (
+                      <span className="font-semibold text-[#1E5631]">
+                        原本能扣的錢已超過保底地板，故差額為 0
+                      </span>
+                    )}
+                  </div>
+                </div>
               </div>
-              <div className="h-5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
-                <div
-                  className="h-full rounded-full bg-[#0F3D2E] transition-all duration-300"
-                  style={{ width: `${floorPct}%` }}
-                />
+
+              {/* 《納保法》白話補充 */}
+              <div className="rounded-xl border border-[#C9A45C]/45 bg-white p-4">
+                <div className="flex items-start gap-3">
+                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6721]" aria-hidden="true" />
+                  <div className="space-y-1 text-xs leading-relaxed text-[#2B2B2B] sm:text-sm">
+                    <p>
+                      <strong>為什麼要有這個計算？（《納稅者權利保護法》第 4 條）</strong>
+                    </p>
+                    <p className="text-[#666662]">
+                      法律規定國家不能對「維持基本生活所需的費用」課稅。116 年每人基本生活費是 22 萬元，只要您全戶原本的免稅與扣除額低於「人數 × 22 萬」，少掉的那一段就會用「基本生活費差額」補齊扣抵。
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <div>
-              <div className="mb-1.5 flex items-center justify-between text-sm">
-                <span className="font-bold text-[#2B2B2B]">
-                  2. 您原本可扣項目合計（免稅額＋標扣/列舉＋儲蓄/身障/教育/幼兒/長照/房租）
-                </span>
-                <span className="font-mono-num font-bold text-[#2B2B2B]">
-                  {formatWan(result.basicLivingComparisonSum)}
-                </span>
-              </div>
-              <div className="flex h-5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
-                <div
-                  className="h-full bg-[#1E5631]/80 transition-all duration-300"
-                  style={{ width: `${compPct}%` }}
-                />
-                {hasDiff && (
-                  <div
-                    className="h-full bg-[#C9A45C] transition-all duration-300"
-                    style={{ width: `${Math.max(0, floorPct - compPct)}%` }}
-                    title={`基本生活費差額補齊 ${formatWan(result.basicLivingDiff)}`}
-                  />
-                )}
-              </div>
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#666662]">
-                <span>註：「薪資所得特別扣除額」不列入比較，可額外獨立扣除。</span>
-                {hasDiff ? (
-                  <span className="font-mono-num font-bold text-[#8A6721]">
-                    金色區段為政府自動補齊的差額：+{formatWan(result.basicLivingDiff)}
-                  </span>
-                ) : (
-                  <span className="font-semibold text-[#1E5631]">
-                    已超過保底地板，差額為 0（不重複扣）
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* 白話動態診斷框 */}
-          <div className="mt-6 rounded-xl border border-[#C9A45C]/45 bg-[#FBF9F4] p-4 sm:p-5">
-            <div className="flex items-start gap-3">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6721]" aria-hidden="true" />
-              <div className="text-sm leading-relaxed text-[#2B2B2B]">
-                {hasDiff ? (
-                  <p>
-                    <strong>目前系統為您額外補上 {formatWan(result.basicLivingDiff)} 差額：</strong>
-                    因為您原本的免稅額與比較扣除額合計（{formatWan(result.basicLivingComparisonSum)}
-                    ）低於 {result.totalPeople} 口之家的保底線（
-                    {formatWan(result.basicLivingFloor)}），政府會自動補齊差額讓您扣滿{' '}
-                    <strong>{formatWan(result.basicLivingFloor)}</strong>，再加上薪資特別扣除額後才計算稅金。
-                  </p>
-                ) : (
-                  <p>
-                    <strong>您的扣除額已超過保底線（差額為 0）：</strong>
-                    代表您現有的免稅額、標準／列舉扣除額加上各項特別扣除額合計（
-                    {formatWan(result.basicLivingComparisonSum)}）已高於政府保底線（
-                    {formatWan(result.basicLivingFloor)}），依法不重複補貼差額，每一項新增的扣除額都會實質反映在省稅上。
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

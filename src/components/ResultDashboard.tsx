@@ -57,7 +57,10 @@ export function ResultDashboard({ result }: ResultDashboardProps) {
     },
     {
       label: '基本生活費差額',
-      note: `保底線 ${formatWan(result.basicLivingFloor)} vs 比較項目 ${formatWan(result.basicLivingComparisonSum)}`,
+      note:
+        result.basicLivingDiff > 0
+          ? '扶養人口較多，政府自動幫您多補扣的額度'
+          : '原本可扣額度已超過保底線，單身／頂客族通常為 0',
       amount:
         result.basicLivingDiff > 0 ? `－ ${formatWan(result.basicLivingDiff)}` : '0 萬',
     },
