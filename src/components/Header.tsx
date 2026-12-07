@@ -34,7 +34,10 @@ export function Header({ copied, onCopySummary, onReset }: HeaderProps) {
               </span>
             </div>
             <h1 className="truncate text-sm font-bold text-[#2B2B2B] sm:text-base">
-              115 vs 116 年報稅省稅試算機
+              116 年報稅試算機
+              <span className="ml-2 hidden text-xs font-medium text-[#666662] md:inline">
+                （申報 115 年度綜合所得稅）
+              </span>
             </h1>
           </div>
         </div>

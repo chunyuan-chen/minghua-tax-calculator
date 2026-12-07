@@ -33,21 +33,20 @@ export function ScenarioPresets({ activePresetId, onSelectPreset }: ScenarioPres
           <div className="max-w-3xl">
             <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#C9A45C]/60 bg-[#C9A45C]/15 px-3 py-1 text-xs font-semibold text-[#7A5918]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>財政部 116 年報稅新制亮點：未成年子女免稅額調高至 15.15 萬</span>
+              <span>116 年報稅新制：未成年子女免稅額 15.15 萬・5% 級距放寬至 61 萬・基本生活費 22 萬</span>
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight text-[#0F3D2E] sm:text-3xl">
-              一分鐘試算：明年報稅可以多省多少錢？
+              116 年報稅試算：一分鐘算出您要繳多少稅
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-[#666662] sm:text-base">
-              點選下方最貼近您家庭狀況的情境卡片，再微調年薪與房租／房貸條件，馬上對照
-              <strong className="font-semibold text-[#2B2B2B]"> 115 年舊制 </strong>
+              點選下方最貼近您家庭狀況的情境卡片，再微調年薪、扶養人數與租屋／房貸條件，立即算出
+              <strong className="font-semibold text-[#0F3D2E]"> 預估應納稅額 </strong>
               與
-              <strong className="font-semibold text-[#0F3D2E]"> 116 年新制 </strong>
-              的實質省稅金額與基本生活費保底差額。
+              <strong className="font-semibold text-[#2B2B2B]"> 全戶完全免稅門檻</strong>。
             </p>
           </div>
           <div className="text-xs font-medium text-[#666662]">
-            步驟一：先點一個常見家庭情境快速帶入
+            步驟一：點選常見情境快速帶入
           </div>
         </div>
 

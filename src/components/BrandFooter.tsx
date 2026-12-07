@@ -141,7 +141,7 @@ export function BrandFooter({ copied, shareText, onCopySummary }: BrandFooterPro
         {/* 免責聲明 */}
         <div className="text-center text-xs leading-relaxed text-[#666662]">
           <p>
-            試算依據：財政部公告之 114 年度（115 年報稅）及 115 年度（116 年報稅）綜合所得稅免稅額、扣除額、課稅級距及《納稅者權利保護法》基本生活費標準；117 年預估僅供參考。
+            試算依據：財政部公告之 115 年度（116 年 5 月報稅適用）綜合所得稅免稅額、扣除額、課稅級距及《納稅者權利保護法》基本生活費標準。
           </p>
           <p className="mt-1">
             本工具僅供家庭財務規劃試算參考，未包含基本稅額（最低稅負制）、股利分開計稅 28% 或其他特殊減免情境，實際應納稅額仍以國稅局核定為準。
