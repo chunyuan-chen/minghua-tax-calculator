@@ -1,0 +1,18 @@
+{
+  "projectId": "13768232728163675637",
+  "title": "住商明華河堤 115-116 報稅試算機",
+  "screens": [
+    {
+      "screenId": "3e93f7d7bd2b472fb511f9eadc59e232",
+      "title": "115 vs 116 年報稅省稅試算機",
+      "deviceType": "DESKTOP"
+    }
+  ],
+  "designSystem": {
+    "assetId": "18da48fa711548009bafba339621bd07",
+    "primaryColor": "#0F3D2E",
+    "secondaryColor": "#C9A45C",
+    "backgroundColor": "#FBF9F4",
+    "fontFamily": "OUTFIT"
+  }
+}
