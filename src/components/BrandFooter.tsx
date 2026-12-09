@@ -1,5 +1,6 @@
 import { Check, Copy, MapPin, MessageCircle, Phone, Printer, Share2 } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
+import { trackEvent } from '../lib/analytics';
 
 interface BrandFooterProps {
   copied: boolean;
@@ -46,6 +47,7 @@ export function BrandFooter({ copied, shareText, onCopySummary }: BrandFooterPro
               href={lineShareHref}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('share_line_result')}
               className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#06C755] px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06C755] sm:flex-initial"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
@@ -54,7 +56,10 @@ export function BrandFooter({ copied, shareText, onCopySummary }: BrandFooterPro
 
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={() => {
+                trackEvent('print_pdf');
+                window.print();
+              }}
               className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E2DDD2] bg-[#FBF9F4] px-4 py-2.5 text-sm font-semibold text-[#2B2B2B] transition-colors hover:bg-[#EFECE4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
             >
               <Printer className="h-4 w-4 text-[#666662]" aria-hidden="true" />
@@ -109,6 +114,7 @@ export function BrandFooter({ copied, shareText, onCopySummary }: BrandFooterPro
                 href={BRAND_CONFIG.lineUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('click_line_consult')}
                 className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#06C755] px-5 py-3 text-base font-bold text-white shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06C755]"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -118,6 +124,7 @@ export function BrandFooter({ copied, shareText, onCopySummary }: BrandFooterPro
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <a
                   href={BRAND_CONFIG.managerTelHref}
+                  onClick={() => trackEvent('click_phone_call', { target: 'manager' })}
                   className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#0F3D2E]/30 bg-white px-4 py-2.5 text-sm font-bold text-[#0F3D2E] transition-colors hover:border-[#0F3D2E] hover:bg-[#0F3D2E]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
@@ -128,6 +135,7 @@ export function BrandFooter({ copied, shareText, onCopySummary }: BrandFooterPro
 
                 <a
                   href={BRAND_CONFIG.officeTelHref}
+                  onClick={() => trackEvent('click_phone_call', { target: 'office' })}
                   className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E2DDD2] bg-white px-4 py-2.5 text-sm font-bold text-[#2B2B2B] transition-colors hover:border-[#0F3D2E]/40 hover:bg-[#EFECE4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
                 >
                   <Phone className="h-4 w-4 text-[#666662]" aria-hidden="true" />

@@ -11,6 +11,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import type { FilingStatus, TaxInput } from '../lib/taxEngine';
+import { trackEvent } from '../lib/analytics';
 
 interface InputPanelProps {
   input: TaxInput;
@@ -275,7 +276,13 @@ export function InputPanel({ input, onChange }: InputPanelProps) {
       <div className="rounded-2xl border border-[#E2DDD2] bg-white shadow-xs">
         <button
           type="button"
-          onClick={() => setShowAdvanced((prev) => !prev)}
+          onClick={() =>
+            setShowAdvanced((prev) => {
+              const next = !prev;
+              if (next) trackEvent('toggle_advanced_housing');
+              return next;
+            })
+          }
           aria-expanded={showAdvanced}
           className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl p-5 text-left transition-colors hover:bg-[#FBF9F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
         >

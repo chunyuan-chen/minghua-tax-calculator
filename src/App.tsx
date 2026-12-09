@@ -17,6 +17,7 @@ import { BasicLivingVisualizer } from './components/BasicLivingVisualizer';
 import { BracketChart } from './components/BracketChart';
 import { FaqAccordion } from './components/FaqAccordion';
 import { BrandFooter } from './components/BrandFooter';
+import { trackEvent } from './lib/analytics';
 
 export default function App() {
   const [input, setInput] = useState<TaxInput>(DEFAULT_TAX_INPUT);
@@ -32,6 +33,10 @@ export default function App() {
   const handleSelectPreset = (preset: ScenarioPreset) => {
     setInput(preset.input);
     setActivePresetId(preset.id);
+    trackEvent('select_scenario', {
+      scenario_id: preset.id,
+      scenario_label: preset.label,
+    });
   };
 
   const handleChangeInput = (next: Partial<TaxInput>) => {
@@ -45,6 +50,7 @@ export default function App() {
   };
 
   const handleCopySummary = async () => {
+    trackEvent('copy_summary');
     try {
       await navigator.clipboard.writeText(shareText);
       setCopied(true);
